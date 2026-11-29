@@ -135,7 +135,7 @@ already gives the box. `load` runs at the first drawn frame. `message` takes the
   that frame already shows them.
 - **Exact's clock.** Each frame advances the machine to the session clock's time, in steps of at most 1/60 s. Under
   Exact's agent that clock is virtual, so `clock +1500` in a test plays every transition and reports every trigger,
-  the same way on every run. Rive's own display link never starts. On iOS, frames come from `context.after` on the
+  the same way on every run; outside the agent (a person's browser) the clock is `performance.now()`. Rive's own display link never starts. On iOS, frames come from `context.after` on the
   agent's clock (packages get no frame ticket; coalesced, so a looping animation never holds `clock settle`) and
   from a display link on the live clock. On the web they come from Rive's `requestAnimationFrame`.
 - **Pausing.** Frames stop when the machine settles, the view is hidden (Exact's `displayed`), it leaves its window

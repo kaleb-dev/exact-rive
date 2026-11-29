@@ -3,8 +3,9 @@
 // unchanged in ./rive/ (for apps that serve it themselves) and loads when the first view mounts, never at import.
 //
 // Time: each frame advances the machine by a clock, in steps of at most 1/60 s, so a `clock +1500` plays every
-// transition and reports every trigger in order. That clock is Exact's `now()` only under the agent (its virtual clock, so tests are deterministic); in a
-// person's browser Exact's page clock barely moves and would freeze every animation, so it is `performance.now()`.
+// transition and reports every trigger in order. That clock is Exact's `now()` only under the agent (its virtual clock, so tests
+// are deterministic); in a person's browser Exact's page clock barely moves and would freeze every animation, so it
+// is `performance.now()`.
 // Frames come from Rive's requestAnimationFrame (it flushes the canvas renderer) and stop when the machine
 // settles, the view is hidden (`displayed`), scrolls out of sight, or the tab hides.
 

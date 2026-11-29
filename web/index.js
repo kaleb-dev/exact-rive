@@ -2,9 +2,10 @@
 // apple/RiveModule.swift. Rive's official low-level web runtime, @rive-app/canvas-advanced (MIT), is vendored
 // unchanged in ./rive/ (for apps that serve it themselves) and loads when the first view mounts, never at import.
 //
-// Time is Exact's: each frame advances the machine by the session clock's `now()` (the agent's virtual clock under
-// the agent), in steps of at most 1/60 s, so a `clock +1500` plays every transition and reports every trigger in
-// order. Frames come from Rive's requestAnimationFrame (it flushes the canvas renderer) and stop when the machine
+// Time: each frame advances the machine by a clock, in steps of at most 1/60 s, so a `clock +1500` plays every
+// transition and reports every trigger in order. That clock is Exact's `now()` only under the agent (its virtual clock, so tests are deterministic); in a
+// person's browser Exact's page clock barely moves and would freeze every animation, so it is `performance.now()`.
+// Frames come from Rive's requestAnimationFrame (it flushes the canvas renderer) and stop when the machine
 // settles, the view is hidden (`displayed`), scrolls out of sight, or the tab hides.
 
 const STRING = 'string', NUMBER = 'number', BOOLEAN = 'boolean', COLOR = 'color', ENUM = 'enumType', TRIGGER = 'trigger';
@@ -223,8 +224,9 @@ class RiveView {
 
 export const roster = { 'rive-view': { view: RiveView } };
 
-export function implementation({ now = () => performance.now(), config = {} }) {
+export function implementation({ agent = false, now = () => performance.now(), config = {} }) {
   const views = new Map(), hidden = new Set();
+  if (!agent) now = () => performance.now();
   return {
     views, hidden, now, config,
     displayed(view, shown) {

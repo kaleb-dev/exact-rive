@@ -212,6 +212,13 @@ event, a missing name's warning, a file that can't load, hiding, and reduced mot
 
 The example uses the Exact checkout at `example/.exact/checkout` (`EXACT=<checkout>` overrides it).
 
+## Changes
+
+- **0.1.1.** iOS: a touch on the view no longer starts Rive's own display link, which ran every animation at twice its
+  speed (the view takes no touches; they reach the Exact view behind it). Web: frames follow `performance.now()` in a
+  person's browser, where Exact's page clock stood still and froze animations; under the agent they still follow
+  Exact's clock, so tests stay deterministic.
+
 ## Credits and licences
 
 exact-rive is MIT licensed (see `LICENSE`). It ships Rive's runtimes, which are MIT licensed by Rive:

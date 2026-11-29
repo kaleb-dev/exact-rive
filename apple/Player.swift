@@ -27,6 +27,9 @@ final class Player {
 
     init() {
         canvas.backgroundColor = .clear
+        // A touch on a RiveView makes it play(): its own display-link timer starts and advances the machine as well as
+        // our tick, so every animation runs at twice its speed. Touches go to the Exact view behind it instead.
+        canvas.isUserInteractionEnabled = false
         canvas.moved = { [weak self] in self?.moved() }
     }
 

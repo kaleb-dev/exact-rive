@@ -1,6 +1,6 @@
 {
   "name": "exact-rive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rive for Exact apps: a `rive-view` native view on iOS and the web, driven from Contract by data binding.",
   "license": "MIT",
   "author": "Kaleb Tessema",
